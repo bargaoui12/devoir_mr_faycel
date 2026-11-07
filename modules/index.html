@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des étudiants</title>
+    <style>
+        body {
+            max-width: 640px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        form,
+        li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        form {
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #message {
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestion des étudiants</h1>
+    <p id="etablissement"></p>
+
+    <form id="form-etudiant">
+        <label>
+            Nom
+            <input id="nom" name="nom" required>
+        </label>
+        <label>
+            Âge
+            <input id="age" name="age" type="number" min="0" step="1" required>
+        </label>
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <h2>Liste des étudiants</h2>
+    <ul id="liste-etudiants"></ul>
+
+    <script src="./index.js" type="module"></script>
+</body>
+</html>

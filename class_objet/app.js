@@ -1,17 +1,18 @@
 class Etudiant {
-    constructor(nom, age) {
+    constructor({ nom, age, niveau = "L1" }) {
         this.nom = nom;
         this.age = age;
+        this.niveau = niveau;
     }
 
     info() {
-        return `Etudiant nom:${this.nom} a pour age:${this.age}`;
+        return `Étudiant: ${this.nom} | Âge: ${this.age} ans | Niveau: ${this.niveau}`;
     }
 }
 
+const etudiants = [
+    new Etudiant({ nom: "Rami", age: 23, niveau: "L2" }),
+    new Etudiant({ nom: "Mohamed", age: 21, niveau: "L1" })
+];
 
-let et1 = new Etudiant("Rami", 23);
-console.log(et1.info());
-
-let et2 = new Etudiant("Mohamed", 21);
-console.log(et2.info());
+console.log(etudiants.map((etudiant) => etudiant.info()).join("\n"));
