@@ -1,14 +1,17 @@
-// EV Tunisia — small interactions
+// EV Tunisia — futuristic interactions + Leaflet map
 document.addEventListener('DOMContentLoaded', () => {
   // Highlight active nav link on scroll
   const links = document.querySelectorAll('.nav a');
-  const sections = ['home', 'map', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['home', 'map', 'about', 'download'].map(id => document.getElementById(id === 'about' ? 'about' : id)).filter(Boolean);
+  // ensure about section id
+  const aboutSec = document.getElementById('about');
+  if (aboutSec && !sections.includes(aboutSec)) sections.push(aboutSec);
 
   function setActive() {
-    const scrollY = window.scrollY + 120;
+    const scrollY = window.scrollY + 140;
     let current = 'home';
     sections.forEach(sec => {
-      if (sec.offsetTop <= scrollY) current = sec.id;
+      if (sec && sec.offsetTop <= scrollY) current = sec.id;
     });
     links.forEach(l => {
       l.classList.toggle('active', l.getAttribute('href') === '#' + current);
@@ -16,15 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('scroll', setActive);
   setActive();
-
-  // Map pin interactions
-  document.querySelectorAll('.map-pin').forEach(pin => {
-    pin.addEventListener('click', () => {
-      document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('selected'));
-      pin.classList.add('selected');
-      console.log('Selected station:', pin.dataset.tip);
-    });
-  });
 
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -43,6 +37,53 @@ document.addEventListener('DOMContentLoaded', () => {
     cta.addEventListener('click', () => {
       const dl = document.getElementById('download');
       if (dl) dl.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // Leaflet map
+  if (typeof L !== 'undefined' && document.getElementById('tunisia-map')) {
+    const map = L.map('tunisia-map', {
+      center: [34.0, 9.5],
+      zoom: 7,
+      zoomControl: true,
+      attributionControl: true,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© OpenStreetMap contributors',
+    }).addTo(map);
+
+    const stations = [
+      { name: 'Tunis', lat: 36.8065, lng: 10.1815, kw: 50, status: 'busy', bornes: 4 },
+      { name: 'Sousse', lat: 35.8256, lng: 10.6369, kw: 40, status: 'available', bornes: 2 },
+      { name: 'Sfax', lat: 34.7406, lng: 10.7603, kw: 80, status: 'available', bornes: 6 },
+      { name: 'Kairouan', lat: 35.6781, lng: 10.0963, kw: 60, status: 'available', bornes: 3 },
+      { name: 'Gabès', lat: 33.8815, lng: 10.0982, kw: 30, status: 'offline', bornes: 2 },
+      { name: 'Médenine', lat: 33.3549, lng: 10.5055, kw: 20, status: 'available', bornes: 2 },
+      { name: 'Tabarka', lat: 36.9544, lng: 8.7580, kw: 22, status: 'available', bornes: 1 },
+      { name: 'Gafsa', lat: 34.4250, lng: 8.7842, kw: 40, status: 'busy', bornes: 2 },
+      { name: 'Bizerte', lat: 37.2744, lng: 9.8739, kw: 35, status: 'available', bornes: 2 },
+      { name: 'Tozeur', lat: 33.9197, lng: 8.1335, kw: 50, status: 'available', bornes: 2 },
+    ];
+
+    stations.forEach(s => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="neon-marker ${s.status}"></div>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+      });
+      const marker = L.marker([s.lat, s.lng], { icon }).addTo(map);
+      const statusLabel = s.status === 'available' ? 'DISPONIBLE' : s.status === 'busy' ? 'OCCUPÉ' : 'HORS LIGNE';
+      const statusColor = s.status === 'available' ? '#00ff88' : s.status === 'busy' ? '#ff3c5a' : '#64748b';
+      marker.bindPopup(`
+        <div style="min-width:160px">
+          <div style="font-family:'Orbitron',sans-serif;font-size:0.9rem;color:#00ff88;margin-bottom:6px;letter-spacing:1px">${s.name.toUpperCase()}</div>
+          <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:4px">${s.bornes} bornes · ${s.kw} kW · 0.60 TND/kWh</div>
+          <div style="font-size:0.7rem;font-weight:600;color:${statusColor};letter-spacing:1px">${statusLabel}</div>
+        </div>
+      `);
     });
   }
 });
