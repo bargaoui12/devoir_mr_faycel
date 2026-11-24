@@ -296,7 +296,7 @@ a { text-decoration: none; color: inherit; }
 }
 /* Leaflet dark overrides */
 .leaflet-container { background: var(--bg-2) !important; font-family: 'Inter', sans-serif; }
-.leaflet-tile { filter: brightness(0.6) contrast(1.2) saturate(0.6) hue-rotate(180deg); }
+.leaflet-tile { filter: none; }
 .leaflet-control-zoom a { background: var(--panel) !important; color: var(--neon) !important; border-color: var(--panel-border) !important; }
 .leaflet-control-attribution { background: rgba(5,8,16,0.7) !important; color: var(--muted) !important; }
 .leaflet-popup-content-wrapper { background: var(--panel); color: var(--text); border: 1px solid var(--panel-border); border-radius: 8px; backdrop-filter: blur(10px); }

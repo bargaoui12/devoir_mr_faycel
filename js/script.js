@@ -45,14 +45,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const map = L.map('tunisia-map', {
       center: [34.0, 9.5],
       zoom: 7,
+      minZoom: 7,
+      maxZoom: 16,
+      maxBounds: [[29.5, 6.5], [38.2, 12.5]],
+      maxBoundsViscosity: 1.0,
       zoomControl: true,
       attributionControl: true,
     });
 
-    const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '© OpenStreetMap contributors © CARTO',
+    const tileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community',
     });
 
     let tileErrors = 0;
