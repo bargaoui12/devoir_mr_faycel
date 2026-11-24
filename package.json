@@ -1,0 +1,23 @@
+{
+  "name": "ev-tunisia",
+  "version": "1.0.0",
+  "description": "EV Tunisia — Trouvez facilement les bornes de recharge pour voitures électriques en Tunisie.",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 8000 -o",
+    "dev": "http-server . -p 8000 -o",
+    "serve": "http-server . -p 3000 -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "keywords": [
+    "ev",
+    "tunisia",
+    "charging-stations",
+    "leaflet",
+    "map"
+  ],
+  "author": "",
+  "license": "MIT"
+}
