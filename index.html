@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen@3.0.0/Control.FullScreen.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -105,12 +108,33 @@
         <h2>Réseau de recharge en Tunisie</h2>
         <p>Données en temps réel des bornes disponibles à travers le pays.</p>
       </div>
-      <div class="map-wrapper">
-        <div id="tunisia-map"></div>
-        <div class="map-legend">
-          <div class="legend-item"><span class="legend-dot available"></span> Disponible</div>
-          <div class="legend-item"><span class="legend-dot busy"></span> Occupé</div>
-          <div class="legend-item"><span class="legend-dot offline"></span> Hors ligne</div>
+      <div class="map-layout">
+        <div class="map-sidebar">
+          <div class="sidebar-search">
+            <input type="text" id="station-search" placeholder="Rechercher une station..." />
+            <span class="search-icon">🔍</span>
+          </div>
+          <div class="sidebar-filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="available">Disponibles</button>
+            <button class="filter-btn" data-filter="busy">Occupées</button>
+          </div>
+          <div class="sidebar-stats">
+            <div class="sidebar-stat"><span id="stat-total">0</span> stations</div>
+            <div class="sidebar-stat"><span id="stat-available">0</span> disponibles</div>
+          </div>
+          <ul class="station-list" id="station-list"></ul>
+        </div>
+        <div class="map-wrapper">
+          <div id="tunisia-map"></div>
+          <div class="map-fallback">
+            <div class="map-fallback-inner"><span class="map-fallback-icon">🗺️</span><p>Carte hors ligne — bornes affichées sur la grille</p></div>
+          </div>
+          <div class="map-legend">
+            <div class="legend-item"><span class="legend-dot available"></span> Disponible</div>
+            <div class="legend-item"><span class="legend-dot busy"></span> Occupé</div>
+            <div class="legend-item"><span class="legend-dot offline"></span> Hors ligne</div>
+          </div>
         </div>
       </div>
     </div>
@@ -184,6 +208,8 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/leaflet.fullscreen@3.0.0/Control.FullScreen.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

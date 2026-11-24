@@ -458,3 +458,44 @@ a { text-decoration: none; color: inherit; }
   .feature-grid { grid-template-columns: 1fr; }
   #tunisia-map { height: 400px; }
 }
+
+/* ===== Upgraded map layout ===== */
+.map-layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: stretch; }
+.map-sidebar { background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--panel-border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: 560px; overflow: hidden; box-shadow: var(--shadow); }
+.sidebar-search { position: relative; }
+.sidebar-search input { width: 100%; background: rgba(5,8,16,0.6); border: 1px solid var(--panel-border); color: var(--text); padding: 10px 36px 10px 12px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+.sidebar-search input:focus { border-color: var(--neon); box-shadow: 0 0 0 2px rgba(0,255,136,0.15); }
+.search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+.sidebar-filters { display: flex; gap: 8px; }
+.filter-btn { flex: 1; background: transparent; color: var(--muted); border: 1px solid var(--panel-border); padding: 8px 6px; border-radius: 6px; font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+.filter-btn:hover { color: var(--neon); border-color: var(--neon); }
+.filter-btn.active { background: var(--neon); color: var(--bg); border-color: var(--neon); box-shadow: 0 0 12px rgba(0,255,136,0.3); }
+.sidebar-stats { display: flex; gap: 12px; font-family: 'Orbitron', sans-serif; font-size: 0.7rem; letter-spacing: 1px; color: var(--muted); }
+.sidebar-stat span { color: var(--neon); font-weight: 700; margin-right: 4px; }
+.station-list { list-style: none; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.station-list::-webkit-scrollbar { width: 6px; }
+.station-list::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 3px; }
+.station-item { background: rgba(5,8,16,0.5); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: all 0.2s; }
+.station-item:hover { border-color: var(--neon); transform: translateX(2px); box-shadow: 0 0 12px rgba(0,255,136,0.15); }
+.station-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.station-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+.station-status-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+.station-status-dot.available { background: var(--neon); color: var(--neon); }
+.station-status-dot.busy { background: #ff3c5a; color: #ff3c5a; }
+.station-status-dot.offline { background: #64748b; color: #64748b; }
+.station-item-sub { font-size: 0.75rem; color: var(--muted); }
+.station-empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.85rem; }
+.popup-card { min-width: 220px; }
+.popup-title { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: #00ff88; margin-bottom: 8px; letter-spacing: 1px; }
+.popup-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.78rem; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.popup-row span:first-child { color: #94a3b8; }
+.popup-row span:last-child { color: #e2e8f0; text-align: right; }
+.popup-status { margin-top: 8px; font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 1.5px; font-weight: 700; text-align: center; }
+.cluster-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(0,255,136,0.25); border: 2px solid #00ff88; color: #00ff88; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 0.85rem; box-shadow: 0 0 16px rgba(0,255,136,0.5); backdrop-filter: blur(4px); }
+.leaflet-control.locate-control a { background: var(--panel) !important; color: var(--neon) !important; border-color: var(--panel-border) !important; font-size: 1.1rem; line-height: 26px; text-align: center; cursor: pointer; }
+.leaflet-control.locate-control a:hover { background: rgba(0,255,136,0.15) !important; }
+.map-wrapper { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--panel-border); box-shadow: var(--shadow); }
+.map-legend { position: absolute; bottom: 16px; right: 16px; z-index: 500; background: var(--panel); backdrop-filter: blur(10px); border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 14px; display: flex; gap: 16px; font-size: 0.8rem; }
+.leaflet-control-fullscreen a { background: var(--panel) !important; color: var(--neon) !important; border-color: var(--panel-border) !important; }
+@media (max-width: 900px) { .map-layout { grid-template-columns: 1fr; } .map-sidebar { max-height: 300px; } #tunisia-map { height: 420px; } }
+@media (max-width: 600px) { .map-sidebar { max-height: 260px; } }
