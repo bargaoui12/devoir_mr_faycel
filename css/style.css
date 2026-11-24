@@ -322,7 +322,31 @@ a { text-decoration: none; color: inherit; }
 .legend-dot.busy { background: #ff3c5a; color: #ff3c5a; }
 .legend-dot.offline { background: #64748b; color: #64748b; }
 
-/* Custom marker */
+/* Map fallback when tiles are blocked */
+.map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,255,136,0.08), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,255,136,0.03) 0px, rgba(0,255,136,0.03) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(0,255,136,0.03) 0px, rgba(0,255,136,0.03) 1px, transparent 1px, transparent 40px),
+    #0a0e1a;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.map-fallback-inner {
+  text-align: center;
+  color: var(--muted);
+}
+.map-fallback-icon { font-size: 3rem; display: block; margin-bottom: 8px; filter: drop-shadow(0 0 12px var(--neon)); }
+.map-fallback.visible {
+  opacity: 1;
+}
 .neon-marker {
   width: 18px; height: 18px;
   border-radius: 50%;

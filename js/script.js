@@ -49,10 +49,33 @@ document.addEventListener('DOMContentLoaded', () => {
       attributionControl: true,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '© OpenStreetMap contributors',
-    }).addTo(map);
+    const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      subdomains: 'abcd',
+      attribution: '© OpenStreetMap contributors © CARTO',
+    });
+
+    let tileErrors = 0;
+    let tileLoads = 0;
+    tileLayer.on('tileload', () => { tileLoads++; hideFallback(); });
+    tileLayer.on('tileerror', () => {
+      tileErrors++;
+      if (tileErrors >= 3 && tileLoads === 0) showFallback();
+    });
+    tileLayer.addTo(map);
+
+    // Fallback when tiles are blocked/unavailable
+    const mapEl = document.getElementById('tunisia-map');
+    const fallback = document.createElement('div');
+    fallback.className = 'map-fallback';
+    fallback.innerHTML = '<div class="map-fallback-inner"><span class="map-fallback-icon">🗺️</span><p>Carte hors ligne — bornes affichées sur la grille</p></div>';
+    mapEl.appendChild(fallback);
+
+    function showFallback() { fallback.classList.add('visible'); }
+    function hideFallback() { fallback.classList.remove('visible'); }
+
+    // Auto-fallback after 4s if no tiles loaded
+    setTimeout(() => { if (tileLoads === 0) showFallback(); }, 4000);
 
     const stations = [
       { name: 'Tunis', lat: 36.8065, lng: 10.1815, kw: 50, status: 'busy', bornes: 4 },
