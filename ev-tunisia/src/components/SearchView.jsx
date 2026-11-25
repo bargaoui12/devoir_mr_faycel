@@ -27,7 +27,7 @@ export default function SearchView({ stations, onSelect }) {
 
           <dl className="card__specs">
             <div>
-              <dt>Puissance max</dt>
+              <dt>Puissance</dt>
               <dd className="mono">{station.powerKw} kW</dd>
             </div>
             <div>
