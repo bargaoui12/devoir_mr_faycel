@@ -2,14 +2,30 @@
   "name": "ev-tunisia",
   "version": "1.0.0",
   "description": "EV Tunisia — Trouvez facilement les bornes de recharge pour voitures électriques en Tunisie.",
-  "main": "index.html",
+  "main": "server.js",
   "scripts": {
-    "start": "http-server . -p 8000 -o",
-    "dev": "http-server . -p 8000 -o",
-    "serve": "http-server . -p 3000 -o"
+    "start": "npm run build && node server.js",
+    "dev": "npm run build && node server.js --admin-only --open-login",
+    "preview": "npm run build && node server.js --public-only --open-public",
+    "serve": "npm run build && node server.js",
+    "build": "vite build",
+    "vite": "vite"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.4"
   },
   "keywords": [
     "ev",

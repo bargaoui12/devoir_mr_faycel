@@ -1,0 +1,74 @@
+﻿{
+    "version":  0.6,
+    "generator":  "Overpass API 0.7.62.11 87bfad18",
+    "osm3s":  {
+                  "timestamp_osm_base":  "2026-11-28T10:39:50Z",
+                  "copyright":  "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+              },
+    "elements":  [
+                     {
+                         "type":  "node",
+                         "id":  4510850190,
+                         "lat":  36.7807266,
+                         "lon":  10.1937043,
+                         "tags":  {
+                                      "amenity":  "charging_station"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  9950763017,
+                         "lat":  35.3741719,
+                         "lon":  7.2156482,
+                         "tags":  {
+                                      "amenity":  "charging_station"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  12449852375,
+                         "lat":  34.8391928,
+                         "lon":  10.7647117,
+                         "tags":  {
+                                      "amenity":  "charging_station",
+                                      "name":  "Charging Station Total Kortoba",
+                                      "operator":  "TotalEnergies",
+                                      "operator:wikidata":  "Q154037"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  14115356211,
+                         "lat":  35.7451197,
+                         "lon":  10.8230832,
+                         "tags":  {
+                                      "amenity":  "charging_station",
+                                      "name":  "Borne recharge Ã©lectrique Kia Monastir"
+                                  }
+                     },
+                     {
+                         "type":  "node",
+                         "id":  14115363187,
+                         "lat":  35.7812856,
+                         "lon":  10.8328179,
+                         "tags":  {
+                                      "amenity":  "charging_station",
+                                      "name":  "Borne de recharge Ã©lectrique Marina Monastir"
+                                  }
+                     },
+                     {
+                         "type":  "way",
+                         "id":  1159157858,
+                         "center":  {
+                                        "lat":  36.7643006,
+                                        "lon":  10.1192249
+                                    },
+                         "tags":  {
+                                      "amenity":  "charging_station",
+                                      "name":  "shell sidi hassine 2$",
+                                      "operator":  "Shell",
+                                      "operator:wikidata":  "Q110716465"
+                                  }
+                     }
+                 ]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Espace administrateur EV Tunisia." />
+  <meta name="theme-color" content="#050810" />
+  <title>Administration — EV Tunisia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="admin-page">
+    <header class="admin-header">
+      <a href="/" class="logo" aria-label="EV Tunisia, accueil">
+        <span class="logo-mark" aria-hidden="true">⚡</span>
+        <span class="logo-text">EV <strong>TUNISIA</strong></span>
+      </a>
+      <button class="admin-logout" id="logout" type="button">Se déconnecter</button>
+    </header>
+
+    <section class="admin-content" aria-labelledby="admin-title">
+      <span class="eyebrow">// ESPACE SÉCURISÉ</span>
+      <h1 id="admin-title">Gestion du réseau <span class="glow-text">EV Tunisia.</span></h1>
+      <p>Connecté en tant que <span class="admin-user" id="admin-email" aria-live="polite">Chargement…</span></p>
+      <p class="admin-error" id="admin-error" role="status" aria-live="polite"></p>
+
+      <section class="admin-card" aria-labelledby="station-form-title">
+        <div class="admin-section-heading">
+          <div>
+            <span class="eyebrow">// GESTION DES BORNES</span>
+            <h2 id="station-form-title">Ajouter une station</h2>
+          </div>
+          <p>Les stations non vérifiées sont signalées sur la carte publique.</p>
+        </div>
+
+        <form class="admin-station-form" id="station-form">
+          <input type="hidden" name="id" />
+          <div class="admin-field">
+            <label for="station-name">Nom de la station</label>
+            <input id="station-name" name="name" maxlength="120" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-address">Adresse</label>
+            <input id="station-address" name="address" maxlength="250" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-lat">Latitude</label>
+            <input id="station-lat" name="lat" type="number" min="29.5" max="38.2" step="any" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-lng">Longitude</label>
+            <input id="station-lng" name="lng" type="number" min="6.5" max="12.5" step="any" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-kw">Puissance (kW)</label>
+            <input id="station-kw" name="kw" type="number" min="0.1" max="5000" step="0.1" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-bornes">Nombre de bornes</label>
+            <input id="station-bornes" name="bornes" type="number" min="1" max="200" step="1" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-connectors">Connecteurs</label>
+            <input id="station-connectors" name="connectors" maxlength="120" placeholder="CCS2, Type 2" />
+          </div>
+          <div class="admin-field">
+            <label for="station-hours">Horaires</label>
+            <input id="station-hours" name="hours" maxlength="100" placeholder="24/7" />
+          </div>
+          <div class="admin-field">
+            <label for="station-price">Tarif (TND/kWh)</label>
+            <input id="station-price" name="price" type="number" min="0" max="10000" step="0.001" value="0.6" required />
+          </div>
+          <div class="admin-field">
+            <label for="station-status">Disponibilité déclarée</label>
+            <select id="station-status" name="status" required>
+              <option value="available">Disponible</option>
+              <option value="busy">Occupée</option>
+              <option value="offline">Hors ligne</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field-wide">
+            <label for="station-source">Source de vérification</label>
+            <input id="station-source" name="source" maxlength="500" placeholder="URL ou référence de la source officielle" />
+          </div>
+          <label class="admin-verify">
+            <input type="checkbox" name="verified" />
+            <span>Marquer comme vérifiée (une source est obligatoire)</span>
+          </label>
+          <p class="admin-feedback admin-field-wide" id="station-feedback" role="status" aria-live="polite"></p>
+          <div class="admin-form-actions admin-field-wide">
+            <button class="auth-submit" id="station-submit" type="submit">Ajouter la station</button>
+            <button class="admin-cancel" id="station-cancel" type="button" hidden>Annuler la modification</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-stations-section" aria-labelledby="stations-title">
+        <div class="admin-list-heading">
+          <div>
+            <span class="eyebrow">// BASE DE DONNÉES</span>
+            <h2 id="stations-title">Stations enregistrées</h2>
+          </div>
+          <span class="admin-count" id="station-count">—</span>
+        </div>
+        <ul class="admin-station-list" id="admin-stations" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

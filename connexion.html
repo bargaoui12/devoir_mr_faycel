@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Connectez-vous à votre espace EV Tunisia." />
+  <meta name="theme-color" content="#050810" />
+  <title>Connexion — EV Tunisia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="auth-page">
+    <section class="auth-story" aria-labelledby="story-title">
+      <a href="index.html" class="logo auth-brand" aria-label="EV Tunisia, accueil">
+        <span class="logo-mark" aria-hidden="true">⚡</span>
+        <span class="logo-text">EV <strong>TUNISIA</strong></span>
+      </a>
+
+      <div class="auth-story-copy">
+        <span class="eyebrow">// VOTRE MOBILITÉ, SANS INTERRUPTION</span>
+        <h1 id="story-title">La route électrique commence <span class="glow-text">ici.</span></h1>
+        <p>Retrouvez les stations, les disponibilités et les informations utiles pour recharger partout en Tunisie.</p>
+      </div>
+
+      <svg class="auth-visual" viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M66 211H494" stroke="#00FF88" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="5 8"/>
+        <path d="M152 183L175 135C180 124 191 117 204 117H342C356 117 368 124 374 136L396 183" stroke="#00FF88" stroke-width="3"/>
+        <path d="M130 183H416C431 183 443 195 443 210V224H106V207C106 194 117 183 130 183Z" fill="#0F172A" stroke="#00FF88" stroke-width="3"/>
+        <path d="M192 137H267V177H171L192 137Z" fill="#00D4FF" fill-opacity=".08" stroke="#00D4FF" stroke-opacity=".8" stroke-width="2"/>
+        <path d="M280 137H341C351 137 360 142 364 151L376 177H280V137Z" fill="#00D4FF" fill-opacity=".08" stroke="#00D4FF" stroke-opacity=".8" stroke-width="2"/>
+        <circle cx="166" cy="219" r="20" fill="#050810" stroke="#00FF88" stroke-width="3"/>
+        <circle cx="166" cy="219" r="7" fill="#00FF88"/>
+        <circle cx="383" cy="219" r="20" fill="#050810" stroke="#00FF88" stroke-width="3"/>
+        <circle cx="383" cy="219" r="7" fill="#00FF88"/>
+        <path d="M455 87V174M455 87H483V174M442 174H496" stroke="#00FF88" stroke-width="3" stroke-linecap="round"/>
+        <path d="M461 104H477M461 116H477" stroke="#00D4FF" stroke-width="2" stroke-linecap="round"/>
+        <path d="M468 128L461 141H469L465 153L478 137H470L474 128H468Z" fill="#00FF88"/>
+        <path d="M89 238H468" stroke="#00FF88" stroke-opacity=".12"/>
+        <circle cx="280" cy="57" r="3" fill="#00FF88"/>
+        <circle cx="280" cy="57" r="11" stroke="#00FF88" stroke-opacity=".35"/>
+        <path d="M280 46V30M269 57H251M291 57H309" stroke="#00FF88" stroke-opacity=".45"/>
+      </svg>
+
+      <p class="auth-story-note">RÉSEAU DE RECHARGE ÉLECTRIQUE · TUNISIE</p>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="login-title">
+      <div class="auth-card">
+        <a class="auth-back" href="index.html">
+          <span aria-hidden="true">←</span> Retour à l’accueil
+        </a>
+        <div class="auth-kicker">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5.5 8.5V6.25a4.5 4.5 0 0 1 9 0V8.5M4.5 8.5h11v8h-11v-8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="12.25" r="1" fill="currentColor"/>
+          </svg>
+          Portail administrateur
+        </div>
+        <h2 id="login-title">Bon retour</h2>
+        <p class="auth-intro">Gérez les stations de recharge et les informations du réseau EV Tunisia.</p>
+
+        <form class="auth-form" id="login-form">
+          <div class="auth-field">
+            <label for="email">Adresse e-mail</label>
+            <input class="auth-input" type="email" id="email" name="email" placeholder="nom@exemple.com" autocomplete="username" required />
+          </div>
+
+          <div class="auth-field">
+            <label for="password">Mot de passe</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" type="password" id="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required />
+              <button class="auth-toggle" id="toggle-password" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-options">
+            <label class="auth-remember" for="remember">
+              <input type="checkbox" id="remember" name="remember" />
+              <span>Se souvenir de moi</span>
+            </label>
+            <span class="auth-hint">Accès administrateur uniquement</span>
+          </div>
+
+          <button class="auth-submit" type="submit">Se connecter</button>
+          <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="auth-divider"><span>ESPACE EV TUNISIA</span></div>
+        <p class="auth-footnote">Le mot de passe oublié ? Contactez l’administrateur du serveur pour réinitialiser l’accès.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/connexion.js"></script>
+</body>
+</html>

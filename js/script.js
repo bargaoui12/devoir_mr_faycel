@@ -1,5 +1,5 @@
 // EV Tunisia — upgraded interactive map
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   // ---------- Nav highlight ----------
   const links = document.querySelectorAll('.nav a');
   const sections = ['home', 'map', 'about', 'download'].map(id => document.getElementById(id)).filter(Boolean);
@@ -22,14 +22,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const cta = document.querySelector('.cta-btn');
-  if (cta) cta.addEventListener('click', () => {
-    const dl = document.getElementById('download');
-    if (dl) dl.scrollIntoView({ behavior: 'smooth' });
-  });
+  // ---------- Station data ----------
+  let stations;
+  const stationDataNotice = document.getElementById('station-data-notice');
+  try {
+    const response = await fetch('/api/stations');
+    if (!response.ok) throw new Error(`Impossible de charger les stations (${response.status}).`);
+    stations = await response.json();
+  } catch (error) {
+    console.error('Chargement des stations impossible.', error);
+    try {
+      const response = await fetch('stations.json');
+      if (!response.ok) throw new Error(`Impossible de charger la liste de secours (${response.status}).`);
+      stations = await response.json();
+      if (!Array.isArray(stations)) throw new Error('Le fichier stations.json doit contenir une liste.');
+      if (stationDataNotice) {
+        stationDataNotice.textContent = 'Mode aperçu : le serveur de données est indisponible. Les stations affichées sont la liste de secours; lancez npm run dev pour charger les données administrées.';
+        stationDataNotice.hidden = false;
+      }
+    } catch (fallbackError) {
+      console.error('Chargement de la liste de secours impossible.', fallbackError);
+      stations = [];
+      if (stationDataNotice) {
+        stationDataNotice.textContent = 'Impossible de charger les stations. Lancez npm run dev ou vérifiez que stations.json est disponible.';
+        stationDataNotice.hidden = false;
+      }
+    }
+  }
+
+  const verifiedStations = stations.filter(station => station.verified);
+  const stationCount = document.getElementById('hero-stations');
+  const powerTotal = document.getElementById('hero-power');
+  const availableCount = document.getElementById('hero-available');
+  const averagePrice = document.getElementById('hero-price');
+  if (stationCount) stationCount.textContent = String(verifiedStations.length);
+  if (powerTotal) {
+    const total = verifiedStations.reduce((sum, station) => sum + station.kw, 0);
+    powerTotal.textContent = `${total} kW`;
+  }
+  if (availableCount) {
+    const available = verifiedStations.filter(station => station.status === 'available').length;
+    availableCount.textContent = String(available);
+  }
+  if (averagePrice) {
+    averagePrice.textContent = verifiedStations.length
+      ? `${(verifiedStations.reduce((sum, station) => sum + station.price, 0) / verifiedStations.length).toFixed(2)} TND`
+      : '—';
+  }
 
   // ---------- Map ----------
-  if (typeof L === 'undefined' || !document.getElementById('tunisia-map')) return;
+  if (!document.getElementById('tunisia-map')) return;
+  if (typeof L === 'undefined') {
+    if (stationDataNotice) {
+      stationDataNotice.textContent = 'La carte ne peut pas se charger. Vérifiez votre connexion Internet, puis rechargez la page.';
+      stationDataNotice.hidden = false;
+    }
+    return;
+  }
 
   const TUNISIA_BOUNDS = [[29.5, 6.5], [38.2, 12.5]];
 
@@ -119,27 +168,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }).addTo(map);
 
   // ---------- Stations ----------
-  const stations = [
-    { name: 'Tunis', lat: 36.8065, lng: 10.1815, kw: 50, status: 'busy', bornes: 4, connectors: 'CCS2, Type 2', hours: '24/7', address: 'Avenue Habib Bourguiba' },
-    { name: 'Sousse', lat: 35.8256, lng: 10.6369, kw: 40, status: 'available', bornes: 2, connectors: 'CCS2', hours: '06:00–23:00', address: 'Route de la Corniche' },
-    { name: 'Sfax', lat: 34.7406, lng: 10.7603, kw: 80, status: 'available', bornes: 6, connectors: 'CCS2, CHAdeMO, Type 2', hours: '24/7', address: 'Route de Tunis' },
-    { name: 'Kairouan', lat: 35.6781, lng: 10.0963, kw: 60, status: 'available', bornes: 3, connectors: 'CCS2, Type 2', hours: '07:00–22:00', address: 'Boulevard de la République' },
-    { name: 'Gabès', lat: 33.8815, lng: 10.0982, kw: 30, status: 'offline', bornes: 2, connectors: 'Type 2', hours: '08:00–20:00', address: 'Avenue Farhat Hached' },
-    { name: 'Médenine', lat: 33.3549, lng: 10.5055, kw: 20, status: 'available', bornes: 2, connectors: 'Type 2', hours: '07:00–21:00', address: 'Route de Tataouine' },
-    { name: 'Tabarka', lat: 36.9544, lng: 8.7580, kw: 22, status: 'available', bornes: 1, connectors: 'Type 2', hours: '09:00–19:00', address: 'Port de Tabarka' },
-    { name: 'Gafsa', lat: 34.4250, lng: 8.7842, kw: 40, status: 'busy', bornes: 2, connectors: 'CCS2, Type 2', hours: '24/7', address: 'Avenue Habib Bourguiba' },
-    { name: 'Bizerte', lat: 37.2744, lng: 9.8739, kw: 35, status: 'available', bornes: 2, connectors: 'CCS2, Type 2', hours: '06:00–23:00', address: 'Corniche de Bizerte' },
-    { name: 'Tozeur', lat: 33.9197, lng: 8.1335, kw: 50, status: 'available', bornes: 2, connectors: 'CCS2', hours: '07:00–22:00', address: 'Route de Nefta' },
-    { name: 'Monastir', lat: 35.7770, lng: 10.8262, kw: 60, status: 'available', bornes: 4, connectors: 'CCS2, CHAdeMO', hours: '24/7', address: 'Aéroport Habib Bourguiba' },
-    { name: 'Nabeul', lat: 36.4561, lng: 10.7376, kw: 24, status: 'busy', bornes: 2, connectors: 'Type 2', hours: '08:00–22:00', address: 'Avenue Habib Thameur' },
-  ];
-
   function statusLabel(s) { return s === 'available' ? 'DISPONIBLE' : s === 'busy' ? 'OCCUPÉ' : 'HORS LIGNE'; }
   function statusColor(s) { return s === 'available' ? '#00ff88' : s === 'busy' ? '#ff3c5a' : '#64748b'; }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[character]);
+  }
+  function sourceHtml(value) {
+    const match = /^OpenStreetMap \(ODbL\): (https:\/\/www\.openstreetmap\.org\/(?:node|way)\/\d+)$/.exec(value);
+    return match
+      ? `<a href="${match[1]}" target="_blank" rel="noopener noreferrer">OpenStreetMap (ODbL)</a>`
+      : escapeHtml(value);
+  }
 
   // Custom icon
-  function makeIcon(status) {
-    const color = statusColor(status);
+  function makeIcon(station) {
+    const status = station.verified ? station.status : 'unverified';
     const html = `<div class="neon-marker ${status}"></div>`;
     return L.divIcon({ className: '', html, iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -12] });
   }
@@ -160,23 +209,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const markersByStation = new Map();
 
   stations.forEach(s => {
-    const marker = L.marker([s.lat, s.lng], { icon: makeIcon(s.status) });
+    const isOpenStreetMapStation = s.source.startsWith('OpenStreetMap (ODbL):');
+    const marker = L.marker([s.lat, s.lng], { icon: makeIcon(s) });
+    const verificationLabel = s.verified ? 'VÉRIFIÉE' : 'À VÉRIFIER';
+    const stationStatusColor = s.verified ? statusColor(s.status) : '#fbbf24';
+    const powerLabel = isOpenStreetMapStation && !s.kw ? 'À confirmer' : `${s.kw} kW`;
+    const chargerCountLabel = isOpenStreetMapStation && !s.bornes ? 'À confirmer' : s.bornes;
+    const priceLabel = isOpenStreetMapStation && !s.price ? 'À confirmer' : `${s.price.toFixed(2)} TND/kWh`;
     const popupHtml = `
       <div class="popup-card">
-        <div class="popup-title">${s.name.toUpperCase()}</div>
-        <div class="popup-row"><span>⚡ Puissance</span><span>${s.kw} kW</span></div>
-        <div class="popup-row"><span>🔌 Bornes</span><span>${s.bornes}</span></div>
-        <div class="popup-row"><span>🔗 Connecteurs</span><span>${s.connectors}</span></div>
-        <div class="popup-row"><span>🕐 Horaires</span><span>${s.hours}</span></div>
-        <div class="popup-row"><span>📍 Adresse</span><span>${s.address}</span></div>
-        <div class="popup-row"><span>💰 Tarif</span><span>0.60 TND/kWh</span></div>
-        <div class="popup-status" style="color:${statusColor(s.status)}">${statusLabel(s.status)}</div>
+        <div class="popup-title">${escapeHtml(s.name.toUpperCase())}</div>
+        <div class="popup-row"><span>⚡ Puissance</span><span>${powerLabel}</span></div>
+        <div class="popup-row"><span>🔌 Bornes</span><span>${chargerCountLabel}</span></div>
+        <div class="popup-row"><span>🔗 Connecteurs</span><span>${escapeHtml(s.connectors)}</span></div>
+        <div class="popup-row"><span>🕐 Horaires</span><span>${escapeHtml(s.hours)}</span></div>
+        <div class="popup-row"><span>📍 Adresse</span><span>${escapeHtml(s.address)}</span></div>
+        <div class="popup-row"><span>💰 Tarif</span><span>${priceLabel}</span></div>
+        ${s.source ? `<div class="popup-row"><span>Source</span><span>${sourceHtml(s.source)}</span></div>` : ''}
+        <div class="popup-status" style="color:${stationStatusColor}">${verificationLabel}${s.verified ? ` · ${statusLabel(s.status)}` : ''}</div>
       </div>
     `;
     marker.bindPopup(popupHtml, { maxWidth: 260 });
     marker.stationData = s;
     clusterGroup.addLayer(marker);
-    markersByStation.set(s.name, marker);
+    markersByStation.set(s.id, marker);
   });
 
   map.addLayer(clusterGroup);
@@ -190,14 +246,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateStats(filtered) {
     statTotal.textContent = filtered.length;
-    statAvailable.textContent = filtered.filter(s => s.status === 'available').length;
+    statAvailable.textContent = filtered.filter(s => s.verified && s.status === 'available').length;
   }
 
   function renderList(filterText = '', filterStatus = 'all') {
     const q = filterText.toLowerCase().trim();
     const filtered = stations.filter(s => {
       const matchText = !q || s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q);
-      const matchStatus = filterStatus === 'all' || s.status === filterStatus;
+      const matchStatus = filterStatus === 'all' ||
+        (filterStatus === 'unverified' ? !s.verified : s.verified && s.status === filterStatus);
       return matchText && matchStatus;
     });
     updateStats(filtered);
@@ -210,16 +267,22 @@ document.addEventListener('DOMContentLoaded', () => {
     filtered.forEach(s => {
       const li = document.createElement('li');
       li.className = 'station-item';
+      const isOpenStreetMapStation = s.source.startsWith('OpenStreetMap (ODbL):');
+      const stationStatus = s.verified ? statusLabel(s.status) : 'À VÉRIFIER';
+      const stationClass = s.verified ? s.status : 'unverified';
+      const stationDetails = isOpenStreetMapStation && (!s.kw || !s.bornes)
+        ? `Puissance et bornes à confirmer · ${stationStatus}`
+        : `${s.kw} kW · ${s.bornes} bornes · ${stationStatus}`;
       li.innerHTML = `
         <div class="station-item-head">
-          <span class="station-name">${s.name}</span>
-          <span class="station-status-dot ${s.status}"></span>
+          <span class="station-name">${escapeHtml(s.name)}</span>
+          <span class="station-status-dot ${stationClass}"></span>
         </div>
-        <div class="station-item-sub">${s.kw} kW · ${s.bornes} bornes · ${statusLabel(s.status)}</div>
+        <div class="station-item-sub">${stationDetails}</div>
       `;
       li.addEventListener('click', () => {
         map.setView([s.lat, s.lng], 13, { animate: true });
-        const m = markersByStation.get(s.name);
+        const m = markersByStation.get(s.id);
         if (m) {
           // open popup even if clustered
           clusterGroup.zoomToShowLayer(m, () => m.openPopup());
